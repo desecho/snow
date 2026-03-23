@@ -41,7 +41,7 @@ func main() {
 	}
 	cleanup := func() {
 		// Show cursor, clear screen, restore terminal
-		fmt.Print("\033[?25h\033[0m")
+		fmt.Print("\033[?25h\033[2J\033[H\033[0m")
 		term.Restore(int(os.Stdin.Fd()), oldState)
 	}
 	defer cleanup()
