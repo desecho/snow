@@ -40,9 +40,9 @@ func main() {
 		os.Exit(1)
 	}
 	cleanup := func() {
-		// Show cursor, clear screen, restore terminal
-		fmt.Print("\033[?25h\033[2J\033[H\033[0m")
 		term.Restore(int(os.Stdin.Fd()), oldState)
+		// Restore the main screen buffer instead of clearing the user's terminal.
+		fmt.Print("\033[0m\033[?25h\033[?1049l")
 	}
 	defer cleanup()
 
@@ -63,8 +63,8 @@ func main() {
 		}
 	}()
 
-	// Hide cursor, clear screen
-	fmt.Print("\033[?25l\033[2J")
+	// Draw in the alternate screen buffer so exiting restores the previous terminal contents.
+	fmt.Print("\033[?1049h\033[?25l\033[2J\033[H")
 
 	width, height, _ := term.GetSize(int(os.Stdout.Fd()))
 
